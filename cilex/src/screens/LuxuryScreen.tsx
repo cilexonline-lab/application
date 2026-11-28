@@ -29,7 +29,7 @@ export default function LuxuryScreen() {
   return (
     <ScrollView style={{ flex: 1, backgroundColor: luxury.bg }} contentContainerStyle={{ paddingBottom: 72 }}>
       <LinearGradient colors={[luxury.bg, '#1A140A', luxury.bg]} locations={[0, 0.4, 1]} style={s.hero}>
-        <FadeIn>
+        <FadeIn world="luxury">
           <Text style={[s.kicker, type.luxury.kicker]}>{t('worldLuxuryKicker').toUpperCase()}</Text>
           <Text style={[s.h1, type.luxury.brand]}>{t('worldLuxury').toUpperCase()}</Text>
           <View style={s.rule} />
@@ -38,7 +38,7 @@ export default function LuxuryScreen() {
       </LinearGradient>
 
       <View style={{ paddingHorizontal: space.lg }}>
-        <FadeIn index={1}>
+        <FadeIn world="luxury" index={1}>
           <View style={s.concierge}>
             <Text style={[s.cTitle, type.luxury.title]}>{t('lxConcierge')}</Text>
             <Text style={s.cSub}>{t('lxConciergeSub')}</Text>
@@ -51,7 +51,7 @@ export default function LuxuryScreen() {
 
         <Text style={[s.section, type.luxury.kicker]}>{t('worldServices').toUpperCase()}</Text>
         {ITEMS.map((it, i) => (
-          <FadeIn key={it.key} index={i + 2}>
+          <FadeIn world="luxury" key={it.key} index={i + 2}>
             <Pressable accessibilityRole="button" accessibilityLabel={t(it.label)} onPress={() => { tap(); nav.navigate('LuxuryRequest', { kind: it.kind, service: it.label }); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.75 }]}>
               <Text style={s.num}>{String(i + 1).padStart(2, '0')}</Text>
               <View style={{ flex: 1 }}>

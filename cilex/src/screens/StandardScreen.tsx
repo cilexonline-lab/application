@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import FadeIn from '../components/FadeIn';
 import { Icon, IconName } from '../components/Icon';
 import { useT } from '../i18n';
 import { tap } from '../haptics';
@@ -27,12 +28,14 @@ export default function StandardScreen() {
       <Text style={s.kicker}>{t('worldStandardKicker').toUpperCase()}</Text>
       <Text style={s.h1}>{t('worldStandard')}</Text>
       <Text style={s.sub}>{t('worldStandardSub')}</Text>
-      {ITEMS.map((it) => (
-        <Pressable key={it.key} accessibilityRole="button" onPress={() => { tap(); it.go(nav, t); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.85 }]}>
+      {ITEMS.map((it, i) => (
+        <FadeIn key={it.key} index={i}>
+        <Pressable accessibilityRole="button" onPress={() => { tap(); it.go(nav, t); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.85 }]}>
           <View style={s.ic}><Icon name={it.icon} size={22} color={colors.brand} /></View>
           <Text style={s.label}>{t(it.label)}</Text>
           <Icon name="chevron" size={20} color={colors.muted} />
         </Pressable>
+        </FadeIn>
       ))}
     </ScrollView>
   );

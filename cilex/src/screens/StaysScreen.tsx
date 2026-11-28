@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import FadeIn from '../components/FadeIn';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Banner, Button, Card, Chip, ScreenTitle } from '../components/ui';
@@ -44,9 +45,10 @@ export default function StaysScreen() {
         </View>
       }
       ListEmptyComponent={<Text style={{ color: colors.muted, lineHeight: 22 }}>{t('staysSoon')}</Text>}
-      renderItem={({ item }) => {
+      renderItem={({ item, index }) => {
         const facts = stayFacts(item, t);
         return (
+          <FadeIn index={index}>
           <Pressable accessibilityRole="button" onPress={() => nav.navigate('StayDetail', { stayId: item.id })} style={({ pressed }) => [{ marginBottom: space.lg }, pressed && { opacity: 0.9 }]}>
             <Banner name={item.name} imageUrl={item.imageUrl} height={170} />
             <Text style={s.kindTxt}>{t(item.kind).toUpperCase()}{item.area ? ` · ${item.area}` : ''}{item.demo ? ` · ${t('demoTag')}` : ''}</Text>
@@ -54,6 +56,7 @@ export default function StaysScreen() {
             {!!facts && <Text style={s.facts}>{facts}</Text>}
             <Text style={s.price}>{item.priceNote ?? t('priceOnRequest')}</Text>
           </Pressable>
+          </FadeIn>
         );
       }}
       ListFooterComponent={

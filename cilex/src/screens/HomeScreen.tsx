@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Card, EventCard, SectionTitle } from '../components/ui';
+import FadeIn from '../components/FadeIn';
 import { LogoWordmark } from '../components/Logo';
 import WorldCards from '../components/WorldCards';
 import { Icon, IconName } from '../components/Icon';
@@ -89,23 +90,27 @@ export default function HomeScreen() {
         <Text style={s.muted}>{t('noEvents')}</Text>
       ) : (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm, paddingRight: space.md }}>
-          {carousel.map((e) => (
-            <Pressable key={e.id} accessibilityRole="button" onPress={() => { tap(); nav.navigate('EventDetail', { eventId: e.id }); }} style={({ pressed }) => [s.ev, pressed && { opacity: 0.85 }]}>
+          {carousel.map((e, i) => (
+            <FadeIn key={e.id} index={i}>
+            <Pressable accessibilityRole="button" onPress={() => { tap(); nav.navigate('EventDetail', { eventId: e.id }); }} style={({ pressed }) => [s.ev, pressed && { opacity: 0.85 }]}>
               <Text style={s.evDate}>{+e.date.slice(8)} {monthShort(e.date).toUpperCase()}</Text>
               <Text style={s.evTitle} numberOfLines={2}>{e.title}</Text>
               <Text style={s.evClub} numberOfLines={1}>{getClub(e.clubId)?.name}</Text>
             </Pressable>
+            </FadeIn>
           ))}
         </ScrollView>
       )}
 
       <View style={s.list}>
-        {DISCOVER.map((d) => (
-          <Pressable key={d.key} accessibilityRole="button" onPress={() => { tap(); nav.navigate(d.to); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.7 }]}>
+        {DISCOVER.map((d, i) => (
+          <FadeIn key={d.key} index={i + 2}>
+          <Pressable accessibilityRole="button" onPress={() => { tap(); nav.navigate(d.to); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.7 }]}>
             <Icon name={d.icon} size={20} color={colors.brand} />
             <Text style={s.rowTxt}>{t(d.label)}</Text>
             <Icon name="chevron" size={18} color={colors.muted} />
           </Pressable>
+          </FadeIn>
         ))}
       </View>
 
