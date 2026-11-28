@@ -20,7 +20,7 @@ export default function PlaceDetailScreen() {
     ? `ll=${p.lat},${p.lng}&q=${encodeURIComponent(p.name)}`
     : `q=${encodeURIComponent(p.mapQuery || `${p.name} Ibiza`)}`;
   return (
-    <Sheet>
+    <Sheet detents>
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={{ padding: space.md, paddingTop: 44, paddingBottom: 48 }}>
       <Banner name={p.name} imageUrl={p.imageUrl} height={170} />
       <Text style={s.kind}>{t(kindKey(p.kind)).toUpperCase()}{p.area ? ` · ${p.area}` : ''}</Text>
