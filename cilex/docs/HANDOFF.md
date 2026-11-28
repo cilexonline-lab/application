@@ -48,3 +48,8 @@
 ## Note tecniche
 - Verifica: `npx tsc --noEmit` OK; export web con `EXPO_PUBLIC_AI_MOCK=1` OK. Il bundle usa il prefisso `/application/`: per provarlo in locale servire la cartella sotto quel percorso.
 - Contesto: aprire una sessione nuova per risparmiare.
+
+## 27/11/2026 — foglio, Jet, apprendimenti
+- Pubblicati #56, #58, #59 (pulsanti Standard), #60 (foglio dal basso con Reanimated 4.7.1 + Gesture Handler ~3.3.0, versioni SDK 58), #62 (Luxury: via elicottero, solo Jet privati su richiesta), #61/#63 (sito). Foglio provato solo su anteprima web, non su Expo Go.
+- Ancora da fare: carte a catena, transizioni Standard/Luxury (Reanimated), poi Lotto 3. `npx expo install` non raggiunge api.expo.dev dal container: usare le versioni di `node_modules/expo/bundledNativeModules.json`.
+- Apprendimenti da YouTube in `docs/APPRENDIMENTI-YOUTUBE.md` (non usare la transizione condivisa sperimentale di Reanimated).
