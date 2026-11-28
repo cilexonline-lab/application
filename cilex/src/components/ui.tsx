@@ -1,5 +1,6 @@
 import React from 'react';
 import { Image, ImageSourcePropType, Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import PressCard from './PressCard';
 import { colors, radius, space } from '../theme';
 import { EventItem } from '../data/events';
 import { Club } from '../data/clubs';
@@ -94,7 +95,7 @@ export function Banner({ name, imageUrl, logo, height = 150 }: { name: string; i
 
 export function EventCard({ ev, club, onPress, demoLabel }: { ev: EventItem; club?: Club; onPress: () => void; demoLabel: string }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.event, pressed && { opacity: 0.85 }]}>
+    <PressCard accessibilityRole="button" onPress={onPress} style={({ pressed }) => [s.event, pressed && { opacity: 0.85 }]}>
       <View style={s.dateBlock}>
         <Text style={s.dateDay}>{dayNum(ev.date)}</Text>
         <Text style={s.dateMon}>{monthShort(ev.date)}</Text>
@@ -105,7 +106,7 @@ export function EventCard({ ev, club, onPress, demoLabel }: { ev: EventItem; clu
         {ev.lineup.length > 0 && <Text style={s.evLine} numberOfLines={1}>{ev.lineup.join(' · ')}</Text>}
       </View>
       <Icon name="chevron" size={18} color={colors.muted} />
-    </Pressable>
+    </PressCard>
   );
 }
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import PressCard from '../components/PressCard';
 import { useNavigation } from '@react-navigation/native';
 import FadeIn from '../components/FadeIn';
 import { Icon, IconName } from '../components/Icon';
@@ -30,11 +31,11 @@ export default function StandardScreen() {
       <Text style={s.sub}>{t('worldStandardSub')}</Text>
       {ITEMS.map((it, i) => (
         <FadeIn key={it.key} index={i}>
-        <Pressable accessibilityRole="button" onPress={() => { tap(); it.go(nav, t); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.85 }]}>
+        <PressCard accessibilityRole="button" onPress={() => { tap(); it.go(nav, t); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.85 }]}>
           <View style={s.ic}><Icon name={it.icon} size={22} color={colors.brand} /></View>
           <Text style={s.label}>{t(it.label)}</Text>
           <Icon name="chevron" size={20} color={colors.muted} />
-        </Pressable>
+        </PressCard>
         </FadeIn>
       ))}
     </ScrollView>

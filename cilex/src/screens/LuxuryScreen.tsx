@@ -1,5 +1,6 @@
 import React from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import PressCard from '../components/PressCard';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { Icon, IconName } from '../components/Icon';
@@ -42,24 +43,24 @@ export default function LuxuryScreen() {
           <View style={s.concierge}>
             <Text style={[s.cTitle, type.luxury.title]}>{t('lxConcierge')}</Text>
             <Text style={s.cSub}>{t('lxConciergeSub')}</Text>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('lxConciergeBtn')} onPress={() => { tap(); openWhatsApp(`${t('lxReqKind')} · ${t('lxConcierge')}`, t('waMissing')); }} style={({ pressed }) => [s.cBtn, pressed && { opacity: 0.8 }]}>
+            <PressCard world="luxury" accessibilityRole="button" accessibilityLabel={t('lxConciergeBtn')} onPress={() => { tap(); openWhatsApp(`${t('lxReqKind')} · ${t('lxConcierge')}`, t('waMissing')); }} style={({ pressed }) => [s.cBtn, pressed && { opacity: 0.8 }]}>
               <Icon name="ask" size={18} color="#0A0805" stroke={2} />
               <Text style={s.cBtnTxt}>{t('lxConciergeBtn')}</Text>
-            </Pressable>
+            </PressCard>
           </View>
         </FadeIn>
 
         <Text style={[s.section, type.luxury.kicker]}>{t('worldServices').toUpperCase()}</Text>
         {ITEMS.map((it, i) => (
           <FadeIn world="luxury" key={it.key} index={i + 2}>
-            <Pressable accessibilityRole="button" accessibilityLabel={t(it.label)} onPress={() => { tap(); nav.navigate('LuxuryRequest', { kind: it.kind, service: it.label }); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.75 }]}>
+            <PressCard world="luxury" accessibilityRole="button" accessibilityLabel={t(it.label)} onPress={() => { tap(); nav.navigate('LuxuryRequest', { kind: it.kind, service: it.label }); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.75 }]}>
               <Text style={s.num}>{String(i + 1).padStart(2, '0')}</Text>
               <View style={{ flex: 1 }}>
                 <Text style={[s.label, type.luxury.title]}>{t(it.label)}</Text>
                 <Text style={s.desc}>{t(it.desc)}</Text>
               </View>
               <Icon name={it.icon} size={20} color={luxury.brand} stroke={1.2} />
-            </Pressable>
+            </PressCard>
           </FadeIn>
         ))}
 
