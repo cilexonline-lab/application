@@ -76,7 +76,7 @@ export default function ExploreScreen() {
               index={index}
               count={upcoming.filter((e) => e.clubId === item.id).length}
               labels={{ events: t('eventsN'), soon: t('datesComing') }}
-              onOpen={() => nav.navigate('ClubDetail', { clubId: item.id })}
+              onOpen={(from) => nav.navigate('ClubDetail', { clubId: item.id, from })}
             />
           )}
         />
@@ -108,7 +108,7 @@ export default function ExploreScreen() {
           }
           renderItem={({ item, index }) => (
             <FadeIn index={index}>
-            <PressCard accessibilityRole="button" onPress={() => nav.navigate('PlaceDetail', { placeId: item.id })} style={{ marginBottom: space.md }}>
+            <PressCard accessibilityRole="button" openFrom={(from) => nav.navigate('PlaceDetail', { placeId: item.id, from })} style={{ marginBottom: space.md }}>
               <Banner name={item.name} imageUrl={item.imageUrl} height={120} />
               <Text style={s.kindTxt}>{t(kindKey(item.kind)).toUpperCase()}{item.area ? ` · ${item.area}` : ''}{item.demo ? ` · ${t('demoTag')}` : ''}</Text>
               <Text style={s.name2}>{item.name}</Text>
