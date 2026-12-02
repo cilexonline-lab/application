@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import FadeIn from '../components/FadeIn';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import PressCard from '../components/PressCard';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Banner, Button, Card, Chip, ScreenTitle } from '../components/ui';
 import { useContent } from '../content';
@@ -49,13 +50,13 @@ export default function StaysScreen() {
         const facts = stayFacts(item, t);
         return (
           <FadeIn index={index}>
-          <Pressable accessibilityRole="button" onPress={() => nav.navigate('StayDetail', { stayId: item.id })} style={({ pressed }) => [{ marginBottom: space.lg }, pressed && { opacity: 0.9 }]}>
+          <PressCard accessibilityRole="button" onPress={() => nav.navigate('StayDetail', { stayId: item.id })} style={({ pressed }) => [{ marginBottom: space.lg }, pressed && { opacity: 0.9 }]}>
             <Banner name={item.name} imageUrl={item.imageUrl} height={170} />
             <Text style={s.kindTxt}>{t(item.kind).toUpperCase()}{item.area ? ` · ${item.area}` : ''}{item.demo ? ` · ${t('demoTag')}` : ''}</Text>
             <Text style={s.name}>{item.name}</Text>
             {!!facts && <Text style={s.facts}>{facts}</Text>}
             <Text style={s.price}>{item.priceNote ?? t('priceOnRequest')}</Text>
-          </Pressable>
+          </PressCard>
           </FadeIn>
         );
       }}

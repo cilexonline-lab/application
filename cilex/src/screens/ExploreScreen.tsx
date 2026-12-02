@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import PressCard from '../components/PressCard';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { Banner, Button, Chip, ScreenTitle } from '../components/ui';
 import { openWhatsApp } from '../whatsapp';
@@ -107,12 +108,12 @@ export default function ExploreScreen() {
           }
           renderItem={({ item, index }) => (
             <FadeIn index={index}>
-            <Pressable accessibilityRole="button" onPress={() => nav.navigate('PlaceDetail', { placeId: item.id })} style={{ marginBottom: space.md }}>
+            <PressCard accessibilityRole="button" onPress={() => nav.navigate('PlaceDetail', { placeId: item.id })} style={{ marginBottom: space.md }}>
               <Banner name={item.name} imageUrl={item.imageUrl} height={120} />
               <Text style={s.kindTxt}>{t(kindKey(item.kind)).toUpperCase()}{item.area ? ` · ${item.area}` : ''}{item.demo ? ` · ${t('demoTag')}` : ''}</Text>
               <Text style={s.name2}>{item.name}</Text>
               {!!item.description && <Text style={s.sub} numberOfLines={2}>{item.description}</Text>}
-            </Pressable>
+            </PressCard>
             </FadeIn>
           )}
         />

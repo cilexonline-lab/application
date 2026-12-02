@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import PressCard from '../components/PressCard';
 import { useNavigation } from '@react-navigation/native';
 import { Card, EventCard, SectionTitle } from '../components/ui';
 import FadeIn from '../components/FadeIn';
@@ -92,11 +93,11 @@ export default function HomeScreen() {
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: space.sm, paddingRight: space.md }}>
           {carousel.map((e, i) => (
             <FadeIn key={e.id} index={i}>
-            <Pressable accessibilityRole="button" onPress={() => { tap(); nav.navigate('EventDetail', { eventId: e.id }); }} style={({ pressed }) => [s.ev, pressed && { opacity: 0.85 }]}>
+            <PressCard accessibilityRole="button" onPress={() => { tap(); nav.navigate('EventDetail', { eventId: e.id }); }} style={({ pressed }) => [s.ev, pressed && { opacity: 0.85 }]}>
               <Text style={s.evDate}>{+e.date.slice(8)} {monthShort(e.date).toUpperCase()}</Text>
               <Text style={s.evTitle} numberOfLines={2}>{e.title}</Text>
               <Text style={s.evClub} numberOfLines={1}>{getClub(e.clubId)?.name}</Text>
-            </Pressable>
+            </PressCard>
             </FadeIn>
           ))}
         </ScrollView>
@@ -105,11 +106,11 @@ export default function HomeScreen() {
       <View style={s.list}>
         {DISCOVER.map((d, i) => (
           <FadeIn key={d.key} index={i + 2}>
-          <Pressable accessibilityRole="button" onPress={() => { tap(); nav.navigate(d.to); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.7 }]}>
+          <PressCard accessibilityRole="button" onPress={() => { tap(); nav.navigate(d.to); }} style={({ pressed }) => [s.row, pressed && { opacity: 0.7 }]}>
             <Icon name={d.icon} size={20} color={colors.brand} />
             <Text style={s.rowTxt}>{t(d.label)}</Text>
             <Icon name="chevron" size={18} color={colors.muted} />
-          </Pressable>
+          </PressCard>
           </FadeIn>
         ))}
       </View>
@@ -148,12 +149,12 @@ export default function HomeScreen() {
         <>
           <SectionTitle>{t('news')}</SectionTitle>
           {news.map((n) => (
-            <Pressable key={n.id} accessibilityRole="button" onPress={() => nav.navigate('NewsStory', { id: n.id })}>
+            <PressCard key={n.id} accessibilityRole="button" onPress={() => nav.navigate('NewsStory', { id: n.id })}>
               <Card style={{ marginBottom: space.sm }}>
                 <Text style={s.newsDate}>{n.date}{n.demo ? ` · ${t('demoTag')}` : ''}</Text>
                 <Text style={s.newsTitle}>{n.title}</Text>
               </Card>
-            </Pressable>
+            </PressCard>
           ))}
         </>
       )}
