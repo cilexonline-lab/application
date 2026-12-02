@@ -9,11 +9,13 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { Easing, interpolate, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 import { useT } from '../i18n';
 import { colors, radius } from '../theme';
+import { World, worldMotion } from '../motion';
 
-const OPEN_MS = 340; // sotto i 600 ms
-const CLOSE_MS = 240;
-
-export default function Sheet({ children, bg = colors.bg, accent = colors.brand }: { children: React.ReactNode; bg?: string; accent?: string }) {
+export default function Sheet({ children, world = 'standard', bg = colors.bg }: { children: React.ReactNode; world?: World; bg?: string }) {
+  const m = worldMotion(world);
+  const accent = m.glow;
+  const OPEN_MS = m.enter;
+  const CLOSE_MS = m.exit;
   const t = useT();
   const nav = useNavigation<any>();
   const insets = useSafeAreaInsets();
@@ -53,7 +55,8 @@ export default function Sheet({ children, bg = colors.bg, accent = colors.brand 
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, back]}>
         <Pressable style={{ flex: 1 }} onPress={close} accessibilityRole="button" accessibilityLabel={t('back')} />
       </Animated.View>
-      <Animated.View style={[s.sheet, { backgroundColor: bg, marginTop: insets.top + 16 }, sheet]}>
+      <Animated.View style={[s.glow, { shadowColor: accent, marginTop: insets.top + 16 }, sheet]}>
+      <View style={[s.sheet, { backgroundColor: bg, borderColor: accent + '77' }]}>
         <GestureDetector gesture={pan}>
           <View style={s.grab} accessible accessibilityRole="adjustable" accessibilityLabel={t('back')}>
             <View style={s.handle} />
@@ -63,6 +66,7 @@ export default function Sheet({ children, bg = colors.bg, accent = colors.brand 
           <Text style={{ color: accent, fontSize: 22, lineHeight: 24, fontWeight: '600' }}>×</Text>
         </Pressable>
         <View style={{ flex: 1 }}>{children}</View>
+      </View>
       </Animated.View>
     </View>
   );
@@ -70,7 +74,8 @@ export default function Sheet({ children, bg = colors.bg, accent = colors.brand 
 
 const s = StyleSheet.create({
   root: { flex: 1, justifyContent: 'flex-end' },
-  sheet: { flex: 1, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, overflow: 'hidden' },
+  glow: { flex: 1, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, shadowOpacity: 0.55, shadowRadius: 22, shadowOffset: { width: 0, height: -4 }, elevation: 14 },
+  sheet: { flex: 1, borderTopLeftRadius: radius.lg, borderTopRightRadius: radius.lg, overflow: 'hidden', borderTopWidth: 1.5 },
   grab: { position: 'absolute', top: 0, left: 0, right: 0, height: 44, alignItems: 'center', paddingTop: 10, zIndex: 5 },
   handle: { width: 44, height: 5, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.45)' },
   x: { position: 'absolute', top: 8, right: 12, width: 44, height: 44, alignItems: 'center', justifyContent: 'center', zIndex: 6 },
