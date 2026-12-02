@@ -7,6 +7,7 @@ import { useContent } from '../content';
 import { useT } from '../i18n';
 import type { Place, PlaceKind } from '../places';
 import { colors, space } from '../theme';
+import FadeIn from '../components/FadeIn';
 import { ClubCard } from '../components/ClubCard';
 import { tap } from '../haptics';
 
@@ -104,13 +105,15 @@ export default function ExploreScreen() {
               <Button icon="ask" label={t('placesAskBtn')} onPress={() => { tap(); openWhatsApp(`${t('placesAskMsg')} ${t(SEGS.find((x) => x.k === seg)?.label ?? '')}`, t('waMissing')); }} style={{ marginTop: space.md }} />
             </View>
           }
-          renderItem={({ item }) => (
+          renderItem={({ item, index }) => (
+            <FadeIn index={index}>
             <Pressable accessibilityRole="button" onPress={() => nav.navigate('PlaceDetail', { placeId: item.id })} style={{ marginBottom: space.md }}>
               <Banner name={item.name} imageUrl={item.imageUrl} height={120} />
               <Text style={s.kindTxt}>{t(kindKey(item.kind)).toUpperCase()}{item.area ? ` · ${item.area}` : ''}{item.demo ? ` · ${t('demoTag')}` : ''}</Text>
               <Text style={s.name2}>{item.name}</Text>
               {!!item.description && <Text style={s.sub} numberOfLines={2}>{item.description}</Text>}
             </Pressable>
+            </FadeIn>
           )}
         />
       )}

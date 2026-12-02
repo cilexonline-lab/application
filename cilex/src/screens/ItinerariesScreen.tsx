@@ -1,4 +1,5 @@
 import React from 'react';
+import FadeIn from '../components/FadeIn';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { Button, Card, ScreenTitle } from '../components/ui';
@@ -22,7 +23,7 @@ export default function ItinerariesScreen() {
     <ScrollView style={{ flex: 1, backgroundColor: colors.bg }} contentContainerStyle={{ padding: space.md, paddingBottom: 64 }}>
       <ScreenTitle style={s.h1}>{t('itinTitle')}</ScreenTitle>
       <Text style={s.sub}>{t('itinSub')}</Text>
-      {itineraries.map((it) => {
+      {itineraries.map((it, idx) => {
         const stops = it.stops
           .map((st) => {
             if (st.ref === 'club') { const c = getClub(st.id); return c ? { key: `c-${st.id}`, name: c.name, st, open: () => nav.navigate('ClubDetail', { clubId: c.id }) } : null; }
@@ -32,7 +33,8 @@ export default function ItinerariesScreen() {
           .filter(Boolean) as { key: string; name: string; st: (typeof it.stops)[number]; open: () => void }[];
         if (!stops.length) return null;
         return (
-          <Card key={it.id} style={{ marginBottom: space.md }}>
+          <FadeIn key={it.id} index={idx}>
+          <Card style={{ marginBottom: space.md }}>
             <Text style={s.title}>{it.title[lang]}</Text>
             <Text style={s.intro}>{it.intro[lang]}</Text>
             {!!it.season && <Text style={s.season}>{it.season[lang]}</Text>}
@@ -49,6 +51,7 @@ export default function ItinerariesScreen() {
             ))}
             <Button icon="ask" variant="ghost" label={t('itinAsk')} onPress={() => openWhatsApp(`${t('itinAskMsg')} ${it.title[lang]} (${stops.map((x) => x.name).join(' → ')})`, t('waMissing'))} style={{ marginTop: space.sm }} />
           </Card>
+          </FadeIn>
         );
       })}
     </ScrollView>
