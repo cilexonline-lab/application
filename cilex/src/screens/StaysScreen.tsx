@@ -50,7 +50,7 @@ export default function StaysScreen() {
         const facts = stayFacts(item, t);
         return (
           <FadeIn index={index}>
-          <PressCard accessibilityRole="button" onPress={() => nav.navigate('StayDetail', { stayId: item.id })} style={({ pressed }) => [{ marginBottom: space.lg }, pressed && { opacity: 0.9 }]}>
+          <PressCard accessibilityRole="button" openFrom={(from) => nav.navigate('StayDetail', { stayId: item.id, from })} style={({ pressed }) => [{ marginBottom: space.lg }, pressed && { opacity: 0.9 }]}>
             <Banner name={item.name} imageUrl={item.imageUrl} height={170} />
             <Text style={s.kindTxt}>{t(item.kind).toUpperCase()}{item.area ? ` · ${item.area}` : ''}{item.demo ? ` · ${t('demoTag')}` : ''}</Text>
             <Text style={s.name}>{item.name}</Text>

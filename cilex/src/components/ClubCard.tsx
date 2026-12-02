@@ -50,7 +50,7 @@ type Props = {
   count: number;
   index: number;
   labels: { events: string; soon: string };
-  onOpen: () => void;
+  onOpen: (from?: { x: number; y: number; w: number; h: number }) => void;
 };
 
 // Vetrina del club in Esplora: nero, luce del club dietro al logo bianco, zona e numero eventi in basso.
@@ -58,6 +58,7 @@ export function ClubCard({ club, count, index, labels, onOpen }: Props) {
   const accent = clubAccent(club);
   const scale = useRef(new Animated.Value(1)).current;
   const enter = useRef(new Animated.Value(0)).current;
+  const box = useRef<View>(null);
 
   useEffect(() => {
     Animated.timing(enter, { toValue: 1, duration: 420, delay: 70 * index, useNativeDriver: native }).start();
@@ -67,6 +68,7 @@ export function ClubCard({ club, count, index, labels, onOpen }: Props) {
 
   return (
     <Animated.View
+      ref={box as any}
       style={{
         opacity: enter,
         transform: [{ translateY: enter.interpolate({ inputRange: [0, 1], outputRange: [18, 0] }) }, { scale }],
@@ -78,7 +80,7 @@ export function ClubCard({ club, count, index, labels, onOpen }: Props) {
         accessibilityLabel={`${club.name}${club.area ? ', ' + club.area : ''}`}
         onPressIn={() => press(0.97)}
         onPressOut={() => press(1)}
-        onPress={() => { tap(); onOpen(); }}
+        onPress={() => { tap(); const r: any = box.current; if (r?.measureInWindow) r.measureInWindow((x: number, y: number, w: number, h: number) => onOpen(w > 0 ? { x, y, w, h } : undefined)); else onOpen(); }}
         style={s.card}
       >
         <ClubGlow color={accent} cy="44%" />

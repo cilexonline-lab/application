@@ -3,7 +3,7 @@
 // "Riduci movimento" attivo = semplice dissolvenza (nessuno scorrimento).
 import React, { useCallback, useEffect } from 'react';
 import { Dimensions, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { Easing, interpolate, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
@@ -20,7 +20,16 @@ export default function Sheet({ children, world = 'standard', bg = colors.bg }: 
   const nav = useNavigation<any>();
   const insets = useSafeAreaInsets();
   const reduce = useReducedMotion();
-  const H = Dimensions.get('window').height;
+  const { width: W, height: H } = Dimensions.get('window');
+  // Se arriva da una carta (route.params.from) il foglio nasce con la sua forma e si espande fino a schermo; chiudendo torna alla carta.
+  const from = (useRoute<any>().params ?? {}).from as { x: number; y: number; w: number; h: number } | undefined;
+  const sheetTop = insets.top + 16;
+  const Hs = H - sheetTop;
+  const morph = !!from && !reduce && from.w > 0;
+  const sx0 = morph ? Math.min(1, from!.w / W) : 1;
+  const sy0 = morph ? Math.min(1, from!.h / Hs) : 1;
+  const dx0 = morph ? from!.x + from!.w / 2 - W / 2 : 0;
+  const dy0 = morph ? from!.y + from!.h / 2 - (sheetTop + Hs / 2) : 0;
   const p = useSharedValue(0);   // 0 = chiuso, 1 = aperto
   const drag = useSharedValue(0); // px trascinati verso il basso
 
@@ -45,18 +54,26 @@ export default function Sheet({ children, world = 'standard', bg = colors.bg }: 
     });
 
   const back = useAnimatedStyle(() => ({ opacity: interpolate(p.value, [0, 1], [0, 0.6]) * interpolate(drag.value, [0, H * 0.5], [1, 0.3], 'clamp') }));
-  const sheet = useAnimatedStyle(() => ({
-    opacity: reduce ? p.value : interpolate(p.value, [0, 0.25, 1], [0, 1, 1]),
-    transform: [{ translateY: reduce ? 0 : interpolate(p.value, [0, 1], [H, 0]) + drag.value }],
-  }));
+  const sheet = useAnimatedStyle(() => {
+    if (morph) {
+      const q = 1 - p.value;
+      return { opacity: 1, transform: [{ translateX: dx0 * q }, { translateY: dy0 * q + drag.value }, { scaleX: sx0 + (1 - sx0) * p.value }, { scaleY: sy0 + (1 - sy0) * p.value }] };
+    }
+    return {
+      opacity: reduce ? p.value : interpolate(p.value, [0, 0.25, 1], [0, 1, 1]),
+      transform: [{ translateY: reduce ? 0 : interpolate(p.value, [0, 1], [H, 0]) + drag.value }],
+    };
+  });
+  const inner = useAnimatedStyle(() => ({ opacity: morph ? interpolate(p.value, [0, 0.5, 1], [0, 0, 1], 'clamp') : 1 }));
 
   return (
     <View style={s.root}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, back]}>
         <Pressable style={{ flex: 1 }} onPress={close} accessibilityRole="button" accessibilityLabel={t('back')} />
       </Animated.View>
-      <Animated.View style={[s.glow, { shadowColor: accent, marginTop: insets.top + 16 }, sheet]}>
+      <Animated.View style={[s.glow, { shadowColor: accent, marginTop: sheetTop }, sheet]}>
       <View style={[s.sheet, { backgroundColor: bg, borderColor: accent + '77' }]}>
+        <Animated.View style={[{ flex: 1 }, inner]}>
         <GestureDetector gesture={pan}>
           <View style={s.grab} accessible accessibilityRole="adjustable" accessibilityLabel={t('back')}>
             <View style={s.handle} />
@@ -66,6 +83,7 @@ export default function Sheet({ children, world = 'standard', bg = colors.bg }: 
           <Text style={{ color: accent, fontSize: 22, lineHeight: 24, fontWeight: '600' }}>×</Text>
         </Pressable>
         <View style={{ flex: 1 }}>{children}</View>
+        </Animated.View>
       </View>
       </Animated.View>
     </View>
