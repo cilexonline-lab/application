@@ -177,7 +177,7 @@ const s = StyleSheet.create({
   askNote: { color: colors.muted, fontSize: 12, marginTop: 8, marginLeft: 6 },
   sectionHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', marginTop: 36, marginBottom: 12 },
   sectionTitle: { color: colors.text, fontSize: 20, fontWeight: '800' },
-  seeAll: { color: colors.brand, fontSize: 14, fontWeight: '700', paddingVertical: 8 },
+  seeAll: { color: colors.brand, fontSize: 14, fontWeight: '700', paddingVertical: 14, marginVertical: -6 },
   ev: { width: 210, minHeight: 112, backgroundColor: colors.card, borderRadius: radius.lg, padding: 16, justifyContent: 'space-between' },
   evDate: { color: colors.brand, fontSize: 12, fontWeight: '800', letterSpacing: 1.5 },
   evTitle: { color: colors.text, fontSize: 17, fontWeight: '700', lineHeight: 22, marginTop: 6 },
@@ -193,5 +193,5 @@ const s = StyleSheet.create({
   starsOff: { color: 'rgba(255,255,255,0.18)' },
   reviewTxt: { color: colors.text, fontSize: 15, lineHeight: 22 },
   reviewBy: { color: colors.muted, fontSize: 12, letterSpacing: 0.3 },
-  reviewLeave: { color: colors.brand, fontSize: 14, fontWeight: '700', marginTop: 12, alignSelf: 'flex-start' },
+  reviewLeave: { color: colors.brand, fontSize: 14, fontWeight: '700', paddingVertical: 12, alignSelf: 'flex-start' },
 });

@@ -137,5 +137,5 @@ const s = StyleSheet.create({
   input: { backgroundColor: colors.cardAlt, color: colors.text, borderRadius: radius.md, padding: 12, fontSize: 15, borderWidth: 1, borderColor: colors.border },
   day: { color: colors.brand, fontSize: 13, fontWeight: '800', letterSpacing: 1, textTransform: 'uppercase', marginBottom: 8 },
   clash: { color: colors.danger, fontSize: 13, fontWeight: '600', marginBottom: 8 },
-  remove: { color: colors.muted, fontSize: 13, marginTop: 8, textAlign: 'right', textDecorationLine: 'underline' },
+  remove: { color: colors.muted, fontSize: 13, paddingVertical: 12, textAlign: 'right', textDecorationLine: 'underline' },
 });
