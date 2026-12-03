@@ -52,7 +52,7 @@ const tabs = (pg, name) => pg.getByText(name, { exact: true }).last();
     const { ctx, pg, errs } = await fresh(browser);
     const steps = [['Standard', /Clubs & events/], ['Luxury', /Your private concierge/]];
     for (const [label, re] of steps) {
-      await pg.getByText(label, { exact: true }).first().click(); await pg.waitForTimeout(1400);
+      await pg.getByText(label, { exact: true }).first().click(); await pg.waitForTimeout(2000);
       ok(`Apre ${label}`, re.test(await visible(pg)), (await visible(pg)).slice(0, 90));
       await pg.goBack().catch(() => {}); await pg.waitForTimeout(900);
       if (!/Standard/.test(await visible(pg))) await pg.goto(BASE).then(() => pg.waitForTimeout(1800));
@@ -138,7 +138,7 @@ const tabs = (pg, name) => pg.getByText(name, { exact: true }).last();
     const t = await visible(pg);
     ok('Scheda ristorante: pulsante Prenota/Chiedi con Cilex', /Book with Cilex|Ask Cilex/.test(t), t.slice(0, 120));
     if (/Book with Cilex/.test(t)) ok('Scheda ristorante prenotabile: frase "non possono essere cancellate"', /cannot be cancel/i.test(t));
-    ok('Scheda ristorante: pulsante Vedi foto o link ufficiale', /See photos|Open (the )?(link|website)|Official/i.test(t), t.slice(0, 160));
+    ok('Scheda ristorante: pulsante Vedi foto o link ufficiale', /See photos|Website \/ menu/i.test(t), t.slice(0, 160));
     await ctx.close();
   }
 
@@ -197,7 +197,8 @@ const tabs = (pg, name) => pg.getByText(name, { exact: true }).last();
     const t = await visible(pg);
     ok('Info: email di supporto cilexibiza@gmail.com', /cilexibiza@gmail\.com/.test(t));
     ok('Info: sito cilexibiza.com', /cilexibiza\.com/.test(t));
-    ok('Info: "risponde in tutte le lingue" (EN: all languages)', /all languages/i.test(t), t.slice(0, 200));
+    await pg.goto(BASE); await pg.waitForTimeout(1800); await tabs(pg, 'Ask').click({ force: true }); await pg.waitForTimeout(1000);
+    ok('Chiedi: il team risponde in qualsiasi lingua (EN: any language)', /any language/i.test(await visible(pg)), (await visible(pg)).slice(0, 200));
     ok('Info: nessun errore JS', errs.length === 0, errs.join(' ; '));
     await ctx.close();
   }
@@ -211,7 +212,7 @@ const tabs = (pg, name) => pg.getByText(name, { exact: true }).last();
     ok('Luxury: la richiesta Jet privati si apre', /Private jets/.test(t), t.slice(0, 120));
     const day = new Date().getDate(); const target = String(Math.min(28, Math.max(day + 1, 2)));
     await pg.getByText(target, { exact: true }).last().click({ force: true }).catch(() => {}); await pg.waitForTimeout(500);
-    const send = pg.getByRole('button', { name: /WhatsApp|Send|Request/i }).last();
+    const send = pg.getByRole('button', { name: 'Send on WhatsApp' }).last();
     await send.click({ force: true }).catch(() => {}); await pg.waitForTimeout(900);
     const urls = await pg.evaluate(() => window.__opened); const msg = urls[0] ? decodeURIComponent(urls[0]) : '';
     ok('Luxury: apre WhatsApp con il servizio e un ID', /wa\.me\//.test(urls[0] || '') && /Private jets/.test(msg) && /CX-/.test(msg), msg.slice(0, 160));
@@ -257,7 +258,7 @@ const tabs = (pg, name) => pg.getByText(name, { exact: true }).last();
     const { ctx, pg } = await fresh(browser);
     await pg.getByText('IT', { exact: true }).first().click(); await pg.waitForTimeout(600);
     await pg.getByText('Vedi tutti').first().click({ force: true }).catch(() => {}); await pg.waitForTimeout(1200);
-    await pg.getByText('Mangiare', { exact: true }).first().click({ force: true }).catch(() => {}); await pg.waitForTimeout(1000);
+    await pg.getByText('Cibo', { exact: true }).first().click({ force: true }).catch(() => {}); await pg.waitForTimeout(1000);
     await pg.mouse.click(200, 560); await pg.waitForTimeout(1100);
     const t = await visible(pg);
     ok('IT scheda locale: "Risposta entro 15 minuti, h24"', /Risposta entro 15 minuti, h24/.test(t), t.slice(0, 200));
