@@ -65,5 +65,5 @@ export default function EventDetailScreen() {
 const s = StyleSheet.create({
   date: { color: colors.brand, fontSize: 13, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase', marginTop: space.md },
   title: { color: colors.text, fontSize: 30, fontWeight: '800', marginVertical: 6 },
-  club: { color: colors.muted, fontSize: 16 },
+  club: { color: colors.muted, fontSize: 16, paddingVertical: 12 },
 });
